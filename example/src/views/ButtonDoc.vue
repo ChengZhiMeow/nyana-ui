@@ -32,6 +32,7 @@ const codeVariant = `<div class="ex-group">
   <NyButton variant="secondary">次要按钮</NyButton>
   <NyButton variant="ghost">幽灵按钮</NyButton>
   <NyButton variant="danger">危险按钮</NyButton>
+  <NyButton variant="danger-solid">实心危险</NyButton>
   <NyButton variant="text">文字按钮</NyButton>
 </div>`
 
@@ -86,7 +87,7 @@ const codeEvent = `<div class="ex-group">
 <NyButton variant="secondary" :block="true" @click="notify">通栏按钮</NyButton>`
 
 const apiProps = [
-  { name: 'variant', desc: '按钮风格, 决定强调程度', type: "'default' | 'primary' | 'secondary' | 'ghost' | 'danger' | 'text'", default: "'default'" },
+  { name: 'variant', desc: '按钮风格, 决定强调程度. danger 是列表里的软色危险操作, danger-solid 用在删除确认这类最终确认', type: "'default' | 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-solid' | 'text'", default: "'default'" },
   { name: 'size', desc: '尺寸档, 对应三档控件高度', type: "'sm' | 'md' | 'lg'", default: "'md'" },
   { name: 'shape', desc: '外形, circle 只在纯图标按钮上用', type: "'default' | 'round' | 'circle'", default: "'default'" },
   { name: 'type', desc: '原生 button 的 type', type: "'button' | 'submit' | 'reset'", default: "'button'" },
@@ -117,6 +118,7 @@ const apiSlots = [
         <NyButton variant="secondary">次要按钮</NyButton>
         <NyButton variant="ghost">幽灵按钮</NyButton>
         <NyButton variant="danger">危险按钮</NyButton>
+        <NyButton variant="danger-solid">实心危险</NyButton>
         <NyButton variant="text">文字按钮</NyButton>
       </div>
     </DemoBlock>

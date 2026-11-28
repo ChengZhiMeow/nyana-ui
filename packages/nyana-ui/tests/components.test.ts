@@ -177,3 +177,11 @@ describe('NyTabs 翻页', () => {
     expect(wrapper.find('.ny-tabs__arrow').exists()).toBe(false)
   })
 })
+
+describe('NyButton danger-solid 与 MariaDB 图标', () => {
+  it('实心危险按钮带对应类名, MariaDB 是品牌图标', () => {
+    const button = mount(NyButton, { props: { variant: 'danger-solid' }, slots: { default: '删除' } })
+    expect(button.classes()).toContain('ny-btn--danger-solid')
+    expect('brand-mariadb' in nyBrandIcons).toBe(true)
+  })
+})

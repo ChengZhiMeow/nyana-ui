@@ -142,6 +142,16 @@
   }
 }
 
+// 实心危险按钮: 删除确认等不可撤销操作的最终确认
+.ny-btn--danger-solid {
+  background: var(--ny-danger);
+  color: var(--ny-on-danger);
+
+  &:hover:not(:disabled) {
+    background: var(--ny-danger-hover);
+  }
+}
+
 .ny-btn--sm {
   --ny-btn-height: var(--ny-control-height-sm);
 

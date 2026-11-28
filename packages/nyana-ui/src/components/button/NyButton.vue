@@ -7,7 +7,7 @@ import type { NySize } from '../../types'
 
 const props = withDefaults(
   defineProps<{
-    variant?: 'default' | 'primary' | 'solid' | 'secondary' | 'ghost' | 'danger' | 'text'
+    variant?: 'default' | 'primary' | 'solid' | 'secondary' | 'ghost' | 'danger' | 'danger-solid' | 'text'
     size?: NySize
     shape?: 'default' | 'round' | 'circle'
     type?: 'button' | 'submit' | 'reset'
