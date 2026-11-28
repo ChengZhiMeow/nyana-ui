@@ -11,6 +11,17 @@
   padding: 3px;
   border-radius: var(--ny-radius-md);
   background: var(--ny-fill);
+  // 放不下时横向滑动, 不把选项文字挤成省略号
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:not(.is-block) .ny-segmented__item {
+    flex: none;
+  }
 
   &.is-block {
     display: flex;
