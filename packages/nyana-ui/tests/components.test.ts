@@ -16,6 +16,7 @@ import {
   NyTabs,
   NyTerminal,
   nyBrandIcons,
+  nyExtraIcons,
   nyIcons,
 } from '../src'
 
@@ -183,5 +184,14 @@ describe('NyButton danger-solid 与 MariaDB 图标', () => {
     const button = mount(NyButton, { props: { variant: 'danger-solid' }, slots: { default: '删除' } })
     expect(button.classes()).toContain('ny-btn--danger-solid')
     expect('brand-mariadb' in nyBrandIcons).toBe(true)
+  })
+})
+
+describe('QQ 与网盘描边图标', () => {
+  it('qq、百度网盘、夸克网盘、123 云盘是描边图标, 不是品牌图标', () => {
+    for (const name of ['qq', 'baidu-netdisk', 'quark-netdisk', 'pan123']) {
+      expect(name in nyExtraIcons).toBe(true)
+      expect(name in nyBrandIcons).toBe(false)
+    }
   })
 })
