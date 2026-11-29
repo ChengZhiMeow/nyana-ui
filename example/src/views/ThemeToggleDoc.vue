@@ -151,6 +151,12 @@ const apiEvents = [
         <NyText code>data-theme</NyText> 写到 <NyText code>&lt;html&gt;</NyText> 上并回写存储,
         写法就是 <NyText code>&lt;NyThemeToggle apply storage-key="my-app-theme" /&gt;</NyText>。
       </p>
+      <p class="ex-note">
+        自己管理主题时用 <NyText code>setDocumentTheme('dark')</NyText> 写 <NyText code>data-theme</NyText>,
+        不要直接 setAttribute: 它会在切换期间关掉各组件自己的颜色过渡, 整页用一次淡入淡出换色,
+        所有部分同一速度; 首次加载传 <NyText code>{ animate: false }</NyText> 直接换。时长用
+        <NyText code>--ny-theme-switch-duration</NyText> 调, 默认 280ms。
+      </p>
     </template>
   </DocPage>
 </template>

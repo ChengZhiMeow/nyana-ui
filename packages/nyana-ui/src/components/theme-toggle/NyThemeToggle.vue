@@ -2,6 +2,7 @@
 import { computed, onMounted, watch } from 'vue'
 
 import NyIcon from '../icon/NyIcon.vue'
+import { setDocumentTheme } from '../../utils/theme'
 
 import type { NySize } from '../../types'
 
@@ -59,18 +60,8 @@ const classes = computed(() => [
 
 const iconSize = computed(() => (props.size === 'sm' ? 16 : props.size === 'lg' ? 20 : 18))
 
-const THEME_SWITCH_CLASS = 'ny-theme-switching'
-
-function applyTheme(next: 'light' | 'dark') {
-  const root = document.documentElement
-
-  // 切换的一瞬间挂上过渡类, 让整页元素一起做颜色过渡而不是瞬间反色
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    root.classList.add(THEME_SWITCH_CLASS)
-    window.setTimeout(() => root.classList.remove(THEME_SWITCH_CLASS), 260)
-  }
-
-  root.setAttribute('data-theme', next)
+function applyTheme(next: 'light' | 'dark', animate = true) {
+  setDocumentTheme(next, { animate })
 
   if (props.storageKey) {
     localStorage.setItem(props.storageKey, next)
@@ -101,7 +92,7 @@ onMounted(() => {
     mode.value = saved
   }
 
-  applyTheme(mode.value)
+  applyTheme(mode.value, false)
 })
 
 watch(mode, (next) => {

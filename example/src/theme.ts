@@ -1,3 +1,4 @@
+import { setDocumentTheme } from '@chengzhimeow/nyana-ui'
 import { ref } from 'vue'
 
 export type ThemeMode = 'light' | 'dark' | 'auto'
@@ -25,8 +26,8 @@ export function isDark(): boolean {
   return resolveDark(themeMode.value)
 }
 
-export function applyTheme() {
-  document.documentElement.setAttribute('data-theme', resolveDark(themeMode.value) ? 'dark' : 'light')
+export function applyTheme(animate = true) {
+  setDocumentTheme(resolveDark(themeMode.value) ? 'dark' : 'light', { animate })
 }
 
 export function setTheme(mode: ThemeMode) {
@@ -36,7 +37,7 @@ export function setTheme(mode: ThemeMode) {
 }
 
 export function initTheme() {
-  applyTheme()
+  applyTheme(false)
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     if (themeMode.value === 'auto') {

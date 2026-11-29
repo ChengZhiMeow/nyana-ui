@@ -68,19 +68,19 @@ samp {
   display: none !important;
 }
 
-// 主题切换的过渡: 切换的瞬间给 <html> 挂上 .ny-theme-switching,
-// 让所有元素一起走颜色过渡, 而不是一部分组件平滑、一部分瞬间反色
+// 主题切换: setDocumentTheme 在切换期间给 <html> 挂上 .ny-theme-switching.
+// 期间关掉所有元素自己的过渡, 整页由 View Transitions 一次淡入淡出, 所有部分同一速度
 .ny-theme-switching,
 .ny-theme-switching *,
 .ny-theme-switching *::before,
 .ny-theme-switching *::after {
-  transition:
-    background-color 240ms ease,
-    border-color 240ms ease,
-    color 240ms ease,
-    box-shadow 240ms ease,
-    fill 240ms ease,
-    stroke 240ms ease !important;
+  transition: none !important;
+}
+
+.ny-theme-switching::view-transition-old(root),
+.ny-theme-switching::view-transition-new(root) {
+  animation-duration: var(--ny-theme-switch-duration, 280ms);
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   [class^='ny-'],

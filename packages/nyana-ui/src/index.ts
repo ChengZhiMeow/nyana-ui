@@ -365,6 +365,9 @@ export {
 } from './utils/pattern'
 export type { NyMatchMode, NyPatternPreset, NyPatternPresetName } from './utils/pattern'
 
+export { setDocumentTheme } from './utils/theme'
+export type { NySetThemeOptions, NyThemeName } from './utils/theme'
+
 export { describeRules, nyRuleMessages, runRules } from './utils/rule'
 export type { NyRuleContext } from './utils/rule'
 
