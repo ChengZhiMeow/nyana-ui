@@ -60,6 +60,10 @@
 }
 
 .ny-theme-toggle__label {
+  // 外层 line-height: 1 时字形会超出行框, 被 overflow 裁掉上下; 裁切区上下各留 0.2em, 负外边距抵消, 不改变布局
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
