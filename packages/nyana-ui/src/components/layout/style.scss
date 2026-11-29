@@ -138,15 +138,29 @@
   flex-direction: column;
   gap: 14px;
   padding: 4px 10px 12px;
-  scrollbar-width: thin;
+
+  // Chrome / Edge 只要设置了 scrollbar-width 或 scrollbar-color 就不用 ::-webkit-scrollbar 的样式,
+  // 改用系统自带的滚动条 (带上下箭头), 所以标准属性只给不支持 ::-webkit-scrollbar 的浏览器 (Firefox).
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ny-border-strong) transparent;
+  }
 
   &::-webkit-scrollbar {
     width: 6px;
   }
 
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
   &::-webkit-scrollbar-thumb {
     border-radius: var(--ny-radius-pill);
     background: var(--ny-border-strong);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--ny-text-muted);
   }
 }
 
