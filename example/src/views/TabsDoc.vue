@@ -205,7 +205,7 @@ const apiEvents = [
 ]
 
 const apiSlots = [
-  { name: 'default', desc: '面板内容, 作用域参数 activeKey 是当前选中键', type: '{ activeKey: string }' },
+  { name: 'default', desc: '面板内容, 作用域参数 activeKey 是当前选中键; 不传时不渲染面板, 只当切换按钮用', type: '{ activeKey: string }' },
   { name: 'extra', desc: '头部右侧区域, 放刷新或筛选按钮', type: '—' },
 ]
 </script>

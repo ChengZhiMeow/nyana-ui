@@ -14,6 +14,12 @@
   font-family: var(--ny-font-family);
   font-size: var(--ny-font-size-md);
   line-height: 22px;
+  // 收起 / 展开侧栏时宽度跟着过渡, 不直接跳
+  transition: grid-template-columns 240ms var(--ny-ease);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .ny-layout--fill {
@@ -125,6 +131,8 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  // 宽度过渡途中裁掉还没收起的文字
+  overflow: hidden;
   border-right: 1px solid transparent;
   background: var(--ny-bg-soft);
 }
@@ -438,8 +446,10 @@
   min-height: 0;
 }
 
+// 始终留出滚动条位置, 内容变高出现滚动条时页面宽度不跳
 .ny-layout--fill .ny-layout__main {
   overflow: auto;
+  scrollbar-gutter: stable;
 }
 
 .ny-layout__content {
@@ -476,7 +486,7 @@
   transition: transform 240ms var(--ny-ease);
 }
 
-.ny-layout.is-drawer.is-open .ny-layout__side {
+.ny-layout.is-drawer.is-drawer-open .ny-layout__side {
   transform: translateX(0);
 }
 

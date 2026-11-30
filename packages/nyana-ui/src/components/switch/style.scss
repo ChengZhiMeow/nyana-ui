@@ -105,3 +105,8 @@
     transition: none;
   }
 }
+
+// 放进网格时靠左, 不被拉满整行
+.ny-switch {
+  justify-self: start;
+}

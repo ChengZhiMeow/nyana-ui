@@ -171,3 +171,24 @@
     }
   }
 }
+
+// 横排表单里矮控件 (开关、勾选框、单选组、分段选择) 撑到输入框高度并垂直居中, 和左边标签对齐在同一条线上
+.ny-form-item--horizontal .ny-form-item__control:has(
+    > :is(.ny-switch, .ny-checkbox, .ny-checkbox-group, .ny-radio-group, .ny-segmented):only-child
+  ) {
+  display: flex;
+  align-items: center;
+  min-height: var(--ny-control-height-md);
+}
+
+.ny-form-item--horizontal.ny-form-item--sm .ny-form-item__control:has(
+    > :is(.ny-switch, .ny-checkbox, .ny-checkbox-group, .ny-radio-group, .ny-segmented):only-child
+  ) {
+  min-height: var(--ny-control-height-sm);
+}
+
+.ny-form-item--horizontal.ny-form-item--lg .ny-form-item__control:has(
+    > :is(.ny-switch, .ny-checkbox, .ny-checkbox-group, .ny-radio-group, .ny-segmented):only-child
+  ) {
+  min-height: var(--ny-control-height-lg);
+}

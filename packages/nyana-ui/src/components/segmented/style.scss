@@ -125,3 +125,8 @@
   padding: 0 16px;
   font-size: var(--ny-font-size-md);
 }
+
+// 放进网格时按内容宽度靠左, 不被拉满整行 (block 才撑满)
+.ny-segmented:not(.is-block) {
+  justify-self: start;
+}

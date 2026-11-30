@@ -69,3 +69,8 @@
 .ny-field--sm {
   gap: 4px;
 }
+
+// 开关、分段选择、单个勾选框这类矮控件按内容宽度靠左, 不被拉满整行
+.ny-field > :is(.ny-switch, .ny-segmented:not(.is-block), .ny-checkbox, .ny-radio) {
+  align-self: flex-start;
+}

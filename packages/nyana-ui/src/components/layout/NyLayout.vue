@@ -171,7 +171,7 @@ function closeDrawer() {
         'ny-layout--fill': fill,
         'is-collapsed': railed,
         'is-drawer': drawerEnabled,
-        'is-open': drawer,
+        'is-drawer-open': drawer,
       },
     ]"
     :style="layoutStyle"

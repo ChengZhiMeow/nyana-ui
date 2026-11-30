@@ -379,6 +379,7 @@ defineExpose({ focus, open, close, clear })
     @blur="focused = false"
   >
     <NyInputShell
+      clear-replaces-suffix
       :size="size"
       :variant="variant"
       :disabled="disabled"

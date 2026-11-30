@@ -311,7 +311,9 @@ watch(
       </div>
     </div>
 
+    <!-- 没有内容时不渲染面板: 只当切换按钮用时不多出空白 -->
     <div
+      v-if="$slots.default"
       class="ny-tabs__panel"
       role="tabpanel"
       :id="panelId(resolvedKey)"

@@ -172,6 +172,7 @@ onBeforeUnmount(() => {
     @blur="focused = false"
   >
     <NyInputShell
+      clear-replaces-suffix
       :clearable="props.clearable"
       :disabled="props.disabled"
       :focused="ringVisible"

@@ -14,6 +14,8 @@ const props = withDefaults(
     hasValue?: boolean
     multiline?: boolean
     focused?: boolean
+    /** 清空按钮出现时代替后缀图标, 不并排占宽 (日期框这类窄控件) */
+    clearReplacesSuffix?: boolean
   }>(),
   {
     size: 'md',
@@ -25,6 +27,7 @@ const props = withDefaults(
     hasValue: false,
     multiline: false,
     focused: false,
+    clearReplacesSuffix: false,
   },
 )
 
@@ -68,7 +71,7 @@ const showClear = () => props.clearable && props.hasValue && !props.disabled && 
         <NyIcon name="close" :size="10" :stroke-width="2.4" />
       </button>
 
-      <slot name="suffix" />
+      <slot v-if="!(clearReplacesSuffix && showClear())" name="suffix" />
     </span>
   </div>
 </template>
