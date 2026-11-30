@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
-import { Content, useData, useRoute } from 'vitepress'
+import { Content, useData, useRoute, withBase } from 'vitepress'
 
 import { NyBackTop, NyButton, NyIcon, NyLayout, NyThemeToggle, type NyLayoutMode, type NyNavGroup } from '@chengzhimeow/nyana-ui'
 
@@ -43,7 +43,7 @@ onMounted(initTheme)
     <template v-if="isScene">
       <Content />
       <div class="app-scene-bar">
-        <a class="app-scene-bar__back" href="/components/all"><NyIcon name="arrow-left" :size="16" />组件库</a>
+        <a class="app-scene-bar__back" :href="withBase('/components/all')"><NyIcon name="arrow-left" :size="16" />组件库</a>
         <span class="app-scene-bar__sep" />
         <a
           v-for="item in sceneEntries"

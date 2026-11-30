@@ -212,8 +212,11 @@ export const entryByComponent: Map<string, DocEntry> = new Map(
   docEntries.map((entry) => [componentNameOf(entry.key), entry]),
 )
 
+// 站点部署在 GitHub Pages 的 /nyana-ui/ 下, 链接要带上 base, 否则跳到域名根目录 404
+const base = import.meta.env.BASE_URL
+
 export function entryPath(entry: DocEntry): string {
-  return entry.scene ? `/scenes/${entry.key.replace(/^scene-/, '')}` : `/components/${entry.key}`
+  return entry.scene ? `${base}scenes/${entry.key.replace(/^scene-/, '')}` : `${base}components/${entry.key}`
 }
 
 export function findEntry(key: string): DocEntry | undefined {
