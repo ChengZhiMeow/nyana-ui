@@ -1,0 +1,242 @@
+// NyLineChart / NyChartBrush
+.ny-line-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ny-line-chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ny-line-chart__title {
+  font-size: var(--ny-font-size-md);
+  font-weight: 600;
+}
+
+.ny-line-chart__side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.ny-line-chart__legend {
+  display: flex;
+  gap: 14px;
+  color: var(--ny-text-sub);
+  font-size: var(--ny-font-size-xs);
+}
+
+.ny-line-chart__legend span,
+.ny-line-chart__tooltip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ny-line-chart__legend i,
+.ny-line-chart__tooltip i {
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.ny-line-chart__plot {
+  position: relative;
+
+  svg {
+    display: block;
+    overflow: visible;
+  }
+}
+
+.ny-line-chart__grid line {
+  stroke: var(--ny-chart-grid);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.ny-line-chart__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ny-line-chart__area {
+  stroke: none;
+  opacity: 0.12;
+}
+
+.ny-line-chart__cursor {
+  stroke: var(--ny-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.ny-line-chart__ylabel,
+.ny-line-chart__xlabel,
+.ny-line-chart__end {
+  position: absolute;
+  color: var(--ny-text-muted);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ny-line-chart__ylabel {
+  left: 0;
+  text-align: right;
+  transform: translateY(-50%);
+}
+
+.ny-line-chart__xlabel {
+  bottom: 0;
+  transform: translateX(-50%);
+
+  &.is-start {
+    transform: none;
+  }
+
+  &.is-end {
+    transform: translateX(-100%);
+  }
+}
+
+.ny-line-chart__end {
+  right: 0;
+  overflow: hidden;
+  color: var(--ny-text-sub);
+  text-overflow: ellipsis;
+  transform: translateY(-50%);
+}
+
+.ny-line-chart__tooltip {
+  position: absolute;
+  top: 4px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--ny-border);
+  border-radius: var(--ny-radius-sm);
+  background: var(--ny-surface);
+  box-shadow: var(--ny-shadow-lg);
+  font-size: var(--ny-font-size-xs);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(12px);
+
+  &.is-left {
+    transform: translateX(calc(-100% - 12px));
+  }
+
+  small {
+    color: var(--ny-text-muted);
+  }
+}
+
+.ny-line-chart__empty {
+  display: grid;
+  place-items: center;
+  color: var(--ny-text-muted);
+  font-size: var(--ny-font-size-sm);
+}
+
+.ny-chart-brush {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  user-select: none;
+}
+
+.ny-chart-brush__track {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--ny-border);
+  border-radius: var(--ny-radius-sm);
+  background: var(--ny-surface-2);
+  cursor: crosshair;
+  touch-action: none;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ny-shadow-focus);
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+.ny-chart-brush__line {
+  fill: none;
+  stroke: var(--ny-text-muted);
+  stroke-width: 1.5;
+}
+
+.ny-chart-brush__shade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--ny-surface) 70%, transparent);
+  pointer-events: none;
+}
+
+.ny-chart-brush__window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 2px solid var(--ny-primary);
+  border-radius: var(--ny-radius-xs);
+  background: color-mix(in srgb, var(--ny-primary) 8%, transparent);
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &.is-full {
+    cursor: crosshair;
+  }
+}
+
+.ny-chart-brush__handle {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 3px;
+  background: var(--ny-primary);
+  cursor: ew-resize;
+
+  &.is-left {
+    left: -6px;
+  }
+
+  &.is-right {
+    right: -6px;
+  }
+}
+
+.ny-chart-brush__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ny-text-sub);
+  font-size: var(--ny-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}

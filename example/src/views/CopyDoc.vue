@@ -39,7 +39,7 @@ const codeButton = `<NyCopyButton text="ins_8f2c1a9e" />
     </DemoBlock>
 
     <template #api>
-      <ApiTable title="CopyField Props" :rows="[{ name: 'value', type: 'string', desc: '要显示和复制的文字' }, { name: 'large', type: 'boolean', default: 'true', desc: '大号字' }, { name: 'copyLabel', type: 'string', default: `'复制'`, desc: '按钮文字' }]" />
+      <ApiTable title="CopyField Props" :rows="[{ name: 'value', type: 'string', desc: '要显示和复制的文字' }, { name: 'large', type: 'boolean', default: 'true', desc: '大号字' }, { name: 'copyLabel', type: 'string', default: `'复制'`, desc: '按钮文字' }, { name: 'wrap', type: 'boolean', default: 'false', desc: '放不下时换行显示全文 (ID、密钥这类必须看全的值); 默认单行省略' }]" />
       <ApiTable title="KeyValue Props" :rows="[{ name: 'items', type: 'NyKeyValueItem[]', desc: '{ label, value, copyable?, secret? }' }, { name: 'mono', type: 'boolean', default: 'true', desc: '值用等宽字' }]" />
       <ApiTable title="CopyButton Props" :rows="[{ name: 'text', type: 'string', desc: '要复制的文字' }, { name: 'label', type: 'string', desc: '有文字时是小按钮' }, { name: 'tip', type: 'string | false', default: `'已复制'`, desc: '成功提示, false 不提示' }, { name: 'type', type: `'ghost' | 'default' | 'primary'`, default: `'ghost'`, desc: '外观' }]" />
       <ApiTable title="函数" kind="methods" :rows="[{ name: 'nyCopy(text, tip?)', type: 'Promise<boolean>', desc: '复制到剪贴板, 不支持 clipboard API 时自动退回 execCommand' }]" />

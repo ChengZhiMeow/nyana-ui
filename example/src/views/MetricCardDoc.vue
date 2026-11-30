@@ -10,6 +10,7 @@ const codeMetric = `<NyGrid :columns="2" :responsive="{ lg: 4 }">
   <NyMetricCard icon="memory" label="内存" value="7.4" unit="/ 8 GB" :percent="92" foot="超过 80% 变黄" />
   <NyMetricCard icon="wallet" label="余额" value="¥86.50" foot="本月已消费 ¥113.50" />
   <NyMetricCard icon="mail" label="待回复工单" value="1" foot="#1042 服务器卡顿" />
+  <NyMetricCard icon="wallet" label="今日收入" value="¥389.00" :delta="{ text: '较昨日 ↑ 30.1%', trend: 'up' }" foot="昨日 ¥299.00" />
 </NyGrid>`
 
 const codeMeter = `<NyMeter label="CPU" used="17%" total="400%" :percent="4" />
@@ -32,6 +33,7 @@ const codePill = `<NyPill type="success">运行中</NyPill>
         <NyMetricCard icon="memory" label="内存" value="7.4" unit="/ 8 GB" :percent="92" foot="超过 80% 变黄" />
         <NyMetricCard icon="wallet" label="余额" value="¥86.50" foot="本月已消费 ¥113.50" />
         <NyMetricCard icon="mail" label="待回复工单" value="1" foot="#1042 服务器卡顿" />
+        <NyMetricCard icon="wallet" label="今日收入" value="¥389.00" :delta="{ text: '较昨日 ↑ 30.1%', trend: 'up' }" foot="昨日 ¥299.00" />
       </NyGrid>
     </DemoBlock>
 
@@ -66,9 +68,10 @@ const codePill = `<NyPill type="success">运行中</NyPill>
           { name: 'status', type: `'auto' | 'primary' | 'success' | 'warning' | 'danger'`, default: `'auto'`, desc: 'auto 按 warn / danger 阈值自动变色' },
           { name: 'warn / danger', type: 'number', default: '80 / 95', desc: '变黄、变红的阈值' },
           { name: 'foot', type: 'string', desc: '底部说明行' },
+          { name: 'delta', type: `{ text: string; trend: 'up' | 'down' | 'flat' }`, desc: '和上一期比较, 显示在标签行右侧: up 绿色, down 红色, flat 灰色' },
         ]"
       />
-      <ApiTable title="MetricCard Slots" kind="slots" :rows="[{ name: 'default', desc: '替换进度条, 例如放迷你折线' }, { name: 'extra', desc: '标签行右侧' }, { name: 'foot', desc: '底部说明' }]" />
+      <ApiTable title="MetricCard Slots" kind="slots" :rows="[{ name: 'default', desc: '替换进度条, 例如放迷你折线' }, { name: 'value', desc: '替换数值 (含单位)' }, { name: 'extra', desc: '标签行右侧, 优先于 delta' }, { name: 'foot', desc: '底部说明' }]" />
       <ApiTable
         title="Meter Props"
         :rows="[

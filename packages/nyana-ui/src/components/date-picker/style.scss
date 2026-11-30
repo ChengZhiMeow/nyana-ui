@@ -149,6 +149,12 @@
     outline-offset: -2px;
   }
 
+  &.is-in-range {
+    background: var(--ny-primary-soft);
+    color: var(--ny-primary-ink);
+    opacity: 1;
+  }
+
   &.is-selected {
     background: var(--ny-primary);
     color: var(--ny-on-primary);
@@ -162,6 +168,60 @@
     opacity: 0.35;
     text-decoration: line-through;
     cursor: not-allowed;
+  }
+}
+
+// NyDateRangePicker: 起止日期写在同一个框里, 中间用 "至" 隔开
+.ny-daterange__value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  .is-placeholder {
+    color: var(--ny-text-muted);
+  }
+}
+
+.ny-daterange__separator {
+  flex: none;
+  color: var(--ny-text-muted);
+}
+
+.ny-daterange__tip {
+  margin: 0 0 6px;
+  color: var(--ny-text-muted);
+  font-size: var(--ny-font-size-xs);
+  text-align: center;
+}
+
+.ny-daterange__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ny-line);
+}
+
+.ny-daterange__preset {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ny-radius-pill);
+  background: var(--ny-fill);
+  color: var(--ny-text-sub);
+  font: inherit;
+  font-size: var(--ny-font-size-xs);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ny-fill-strong);
+    color: var(--ny-text);
   }
 }
 

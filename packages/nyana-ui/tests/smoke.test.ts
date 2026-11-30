@@ -33,6 +33,8 @@ const required: Record<string, Record<string, unknown>> = {
   NyKeyValue: { items: [{ label: '用户名', value: 'u' }] },
   NyChoiceCard: { value: 'a' },
   NyTaskSteps: { steps: [{ title: '下载', status: 'done' }] },
+  NyLineChart: { points: [[0, 1], [60, 2]], series: [{ index: 1, label: 'CPU' }] },
+  NyChartBrush: { points: [[0, 1], [60, 2]] },
 }
 
 describe('全部组件都能渲染', () => {

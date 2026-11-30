@@ -170,7 +170,9 @@
 }
 
 .ny-tag-input__option {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   flex: none;
   width: 100%;
   min-height: 34px;
@@ -192,4 +194,17 @@
   &.is-active {
     background: var(--ny-fill);
   }
+}
+
+.ny-tag-input__option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ny-tag-input__option-desc {
+  flex: none;
+  color: var(--ny-text-muted);
+  font-size: var(--ny-font-size-xs);
 }

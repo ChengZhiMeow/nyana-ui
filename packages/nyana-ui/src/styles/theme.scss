@@ -133,6 +133,14 @@
   --ny-term-text: #e6e6e3;
   --ny-term-dim: #8d8e8a;
 
+  // 图表系列色: 第 1、2 个用于对比 (例如入站 / 出站), 其余按顺序使用
+  --ny-chart-1: #2a78d6;
+  --ny-chart-2: #eb6834;
+  --ny-chart-3: #1baf7a;
+  --ny-chart-4: #eda100;
+  --ny-chart-5: #e87ba4;
+  --ny-chart-grid: color-mix(in srgb, var(--ny-border) 70%, transparent);
+
   color-scheme: light;
 }
 
@@ -258,6 +266,13 @@
   --ny-term-bg: #0b0b0c;
   --ny-term-text: #e6e6e3;
   --ny-term-dim: #8d8e8a;
+
+  --ny-chart-1: #3987e5;
+  --ny-chart-2: #d95926;
+  --ny-chart-3: #199e70;
+  --ny-chart-4: #c98500;
+  --ny-chart-5: #d55181;
+  --ny-chart-grid: color-mix(in srgb, var(--ny-border) 70%, transparent);
 
   color-scheme: dark;
 }

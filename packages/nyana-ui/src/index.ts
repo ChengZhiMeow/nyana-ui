@@ -21,7 +21,7 @@ import { NyColorPanel, NyColorPicker } from './components/color-picker'
 import { NyCommandBlock } from './components/command-block'
 import { NyContainer } from './components/container'
 import { NyCopyButton, NyCopyField } from './components/copy'
-import { NyDateTimePicker } from './components/date-picker'
+import { NyDateRangePicker, NyDateTimePicker } from './components/date-picker'
 import { NyDescriptions } from './components/descriptions'
 import { NyDivider } from './components/divider'
 import { NyDrawer } from './components/drawer'
@@ -37,6 +37,7 @@ import { NyImage } from './components/image'
 import { NyInput, NyInputShell } from './components/input'
 import { NyKeyValue } from './components/key-value'
 import { NyLayout } from './components/layout'
+import { NyChartBrush, NyLineChart } from './components/line-chart'
 import { NyList } from './components/list'
 import { NyMasonry } from './components/masonry'
 import { NyMentions } from './components/mentions'
@@ -146,6 +147,7 @@ export const components: Record<string, Component> = {
   NyColorPanel,
   NyColorPicker,
   NyDatePicker,
+  NyDateRangePicker,
   NyDateTimePicker,
   NyField,
   NyForm,
@@ -184,6 +186,8 @@ export const components: Record<string, Component> = {
   NyTerminal,
   NyCommandBlock,
   NyTaskSteps,
+  NyLineChart,
+  NyChartBrush,
 }
 
 export const NyanaUI: Plugin = {
@@ -218,6 +222,7 @@ export {
   NyColorPicker,
   NyContainer,
   NyDatePicker,
+  NyDateRangePicker,
   NyDateTimePicker,
   NyDescriptions,
   NyDivider,
@@ -291,6 +296,8 @@ export {
   NyTerminal,
   NyCommandBlock,
   NyTaskSteps,
+  NyLineChart,
+  NyChartBrush,
 }
 
 export { nyMessage } from './components/message/message'
@@ -299,6 +306,10 @@ export type { NyKeyValueItem } from './components/key-value/NyKeyValue.vue'
 export type { NyTerminalLine } from './components/terminal/NyTerminal.vue'
 export type { NyCommandOption } from './components/command-block/NyCommandBlock.vue'
 export type { NyTaskStep } from './components/task-steps/NyTaskSteps.vue'
+export type { NyTagOption } from './components/tag-input/NyTagInput.vue'
+export type { NyDateRangePreset } from './components/date-picker/NyDateRangePicker.vue'
+export type { NyLineChartSeries } from './components/line-chart/NyLineChart.vue'
+export type { NyTimeWindow } from './components/line-chart/NyChartBrush.vue'
 export type { NyMessageOptions } from './components/message/message'
 export type { NyMessageConfig, NyMessageItem, NyMessageType } from './components/message/messageStore'
 
@@ -308,6 +319,8 @@ export type { NyUploadFile } from './components/upload/uploadTypes'
 
 export { useBelow, useMediaQuery } from './composables/useMediaQuery'
 export { useFocusTrap } from './composables/useFocusTrap'
+export { moveItem, useDragSort } from './composables/useDragSort'
+export type { NyDragSortOptions } from './composables/useDragSort'
 export { usePopup } from './composables/usePopup'
 export type { NyPopupInstance, NyPopupOptions } from './composables/usePopup'
 export { lockScroll, unlockScroll, useScrollLock } from './composables/useScrollLock'

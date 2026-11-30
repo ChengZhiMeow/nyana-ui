@@ -37,7 +37,10 @@ import {
   NyColorPanel,
   NyColorPicker,
   NyContainer,
+  NyChartBrush,
   NyDatePicker,
+  NyDateRangePicker,
+  NyLineChart,
   NyDescriptions,
   NyDivider,
   NyDrawer,
@@ -155,6 +158,9 @@ function iconStage(icon: string, text: string): Component {
     ),
   )
 }
+
+// 折线图预览用的一段假数据: 1 小时, 每分钟一个点
+const previewPoints = Array.from({ length: 60 }, (_, index) => [index * 60, 30 + Math.sin(index / 6) * 18 + (index % 17 === 0 ? 20 : 0)])
 
 export const componentPreviews: Record<string, Component> = {
   NyButton: stage(() =>
@@ -335,6 +341,7 @@ export const componentPreviews: Record<string, Component> = {
   NySlider: stage(() => h(NySlider, { modelValue: 60, showTooltip: false })),
   NyRate: stage(() => h(NyRate, { modelValue: 4, readonly: true })),
   NyDatePicker: stage(() => h(NyDatePicker, { modelValue: null, placeholder: '选择日期', size: 'sm' })),
+  NyDateRangePicker: stage(() => h(NyDateRangePicker, { start: '2026-11-01', end: '2026-11-30', size: 'sm' })),
   NyTimePicker: stage(() => h(NyTimePicker, { modelValue: '09:30', size: 'sm' })),
   NyColorPicker: stage(() => h(NyColorPicker, { modelValue: nyPaletteColor('sky'), size: 'sm' })),
   NyColorPanel: stage(() => h(NyColorPanel, { modelValue: nyPaletteColor('sky'), height: 96 })),
@@ -620,6 +627,8 @@ export const componentPreviews: Record<string, Component> = {
       '打开通知',
     ),
   ),
+  NyLineChart: stage(() => h('div', { style: 'width: 100%' }, [h(NyLineChart, { points: previewPoints, series: [{ index: 1, label: 'CPU' }], height: 110 })])),
+  NyChartBrush: stage(() => h('div', { style: 'width: 100%' }, [h(NyChartBrush, { points: previewPoints })])),
   NyMetricCard: stage(() => h(NyMetricCard, { icon: 'users', label: '在线玩家', value: '15', unit: '/ 40', percent: 38, foot: '生存服 12 · 创造服 3' })),
   NyMeter: stage(() => h(NyMeter, { label: '内存', used: '5.2', total: '8 GB', percent: 65 })),
   NyPill: stage(() => h(NySpace, { size: 'sm' }, () => [h(NyPill, { type: 'success' }, () => '运行中'), h(NyPill, { type: 'warning' }, () => '启动中'), h(NyPill, null, () => '已停止')])),

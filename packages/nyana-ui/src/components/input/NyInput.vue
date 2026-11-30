@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useId, useSlots } from 'vue'
+import { computed, ref, useId, useSlots, watch } from 'vue'
 
 import NyField from '../field/NyField.vue'
 import NyInputShell from './NyInputShell.vue'
@@ -43,6 +43,8 @@ const props = withDefaults(
     autocomplete?: string
     name?: string
     controlId?: string
+    // 输入时不更新 v-model, 回车、失焦或清空时才提交 (列表搜索框: 不必每敲一个字就查一次)
+    lazy?: boolean
   }>(),
   {
     type: 'text',
@@ -73,6 +75,7 @@ const props = withDefaults(
     autocomplete: 'off',
     name: undefined,
     controlId: undefined,
+    lazy: false,
   },
 )
 
@@ -127,12 +130,37 @@ const resolvedType = computed(() =>
 
 const showToggle = computed(() => props.passwordToggle && props.type === 'password')
 
+// lazy 时输入框显示草稿, 提交时才写回 v-model
+const draft = ref(model.value)
+watch(model, (value) => {
+  draft.value = value
+})
+const shown = computed(() => (props.lazy ? draft.value : model.value))
+
+function commit() {
+  if (!props.lazy) return
+  const next = props.trim ? draft.value.trim() : draft.value
+  draft.value = next
+  if (next !== model.value) model.value = next
+}
+
+function onEnter() {
+  commit()
+  emit('enter', model.value)
+}
+
 function onInput(event: Event) {
   const target = event.target as HTMLInputElement
   const next = sanitizeText(target.value, constraint.value)
 
   if (next !== target.value) {
     target.value = next
+  }
+
+  if (props.lazy) {
+    draft.value = next
+    emit('input', next)
+    return
   }
 
   model.value = next
@@ -147,6 +175,7 @@ function onFocus(event: FocusEvent) {
 
 function onBlur() {
   focused.value = false
+  commit()
 
   if (props.trim) {
     model.value = model.value.trim()
@@ -158,6 +187,7 @@ function onBlur() {
 }
 
 function clear() {
+  draft.value = ''
   model.value = ''
   emit('clear')
 }
@@ -189,7 +219,7 @@ defineExpose({ focus, clear, validate, reset, inputRef, error, touched, value: m
     </template>
 
     <template v-if="showCount" #extra>
-      {{ countText(model, maxLength) }}
+      {{ countText(shown, maxLength) }}
     </template>
 
     <NyInputShell
@@ -200,7 +230,7 @@ defineExpose({ focus, clear, validate, reset, inputRef, error, touched, value: m
       :invalid="!!error"
       :focused="focused"
       :clearable="clearable"
-      :has-value="!!model"
+      :has-value="!!shown"
       @clear="clear"
     >
       <template v-if="$slots.prefix" #prefix>
@@ -212,18 +242,19 @@ defineExpose({ focus, clear, validate, reset, inputRef, error, touched, value: m
         ref="inputRef"
         class="ny-shell__control"
         :type="resolvedType"
-        :value="model"
+        :value="shown"
         :placeholder="placeholder"
         :disabled="disabled"
         :readonly="readonly"
         :name="name"
         :autocomplete="autocomplete"
+        :aria-label="label ? undefined : placeholder || undefined"
         :aria-invalid="!!error"
         :aria-describedby="describedBy"
         @input="onInput"
         @focus="onFocus"
         @blur="onBlur"
-        @keyup.enter="emit('enter', model)"
+        @keyup.enter="onEnter"
       />
 
       <template #suffix>

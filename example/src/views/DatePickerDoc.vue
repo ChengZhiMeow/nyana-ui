@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { NyDatePicker } from '@chengzhimeow/nyana-ui'
+import { NyDatePicker, NyDateRangePicker } from '@chengzhimeow/nyana-ui'
 
 import ApiTable from '@/components/ApiTable.vue'
 import DemoBlock from '@/components/DemoBlock.vue'
@@ -14,6 +14,8 @@ const mondayFirst = ref<string | null>(null)
 const sundayFirst = ref<string | null>(null)
 const kept = ref<string | null>(null)
 const compact = ref<string | null>(null)
+const rangeStart = ref<string | null>(null)
+const rangeEnd = ref<string | null>(null)
 
 function toText(target: Date) {
   const month = String(target.getMonth() + 1).padStart(2, '0')
@@ -29,6 +31,22 @@ function shift(days: number) {
 
   return toText(target)
 }
+
+const monthStart = toText(new Date(new Date().getFullYear(), new Date().getMonth(), 1))
+const monthEnd = toText(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0))
+const presets = [
+  { label: '近 7 天', start: shift(-6), end: shift(0) },
+  { label: '近 30 天', start: shift(-29), end: shift(0) },
+  { label: '本月', start: monthStart, end: monthEnd },
+  { label: '不限', start: null, end: null },
+]
+
+const codeDateRange = `<NyDateRangePicker v-model:start="start" v-model:end="end" :presets="presets" />
+
+const presets = [
+  { label: '近 7 天', start: '2026-11-24', end: '2026-11-30' },
+  { label: '不限', start: null, end: null },
+]`
 
 const minDate = shift(-7)
 const maxDate = shift(7)
@@ -85,6 +103,15 @@ const apiEvents = [
   { name: 'clear', desc: '点清空按钮后触发', type: '() => void' },
 ]
 
+const apiRangeProps = [
+  { name: 'v-model:start / v-model:end', desc: "起止日期, 'YYYY-MM-DD'; 任意一端为 null 表示不限", type: 'string | null', default: 'null' },
+  { name: 'presets', desc: '面板底部的快捷选项', type: 'NyDateRangePreset[]', default: '[]' },
+  { name: 'startPlaceholder / endPlaceholder', desc: '两端的占位文案', type: 'string', default: "'开始日期' / '结束日期'" },
+  { name: 'separator', desc: '两端中间的分隔文字', type: 'string', default: "'至'" },
+  { name: 'min / max / disabledDate / weekStart', desc: '与 NyDatePicker 相同', type: '-', default: '-' },
+  { name: 'clearable / size / variant / disabled / readonly / invalid', desc: '与 NyDatePicker 相同; 清空会清掉两端', type: '-', default: '-' },
+]
+
 const apiMethods = [
   { name: 'focus', desc: '把焦点移到触发器上', type: '() => void' },
   { name: 'open', desc: '展开日历面板, 禁用与只读时无效', type: '() => void' },
@@ -137,7 +164,7 @@ const apiMethods = [
 
     <DemoBlock
       title="清空与尺寸"
-      desc="clearable 关掉后没有清空按钮, size 决定触发器高度。"
+      desc="clearable 关掉后没有清空按钮; 有值时清空按钮代替日历图标, 窄框里日期不被挤掉。size 决定触发器高度。"
       :code="codeSize"
       :value="`不可清空: ${kept ?? '未选择'} | 小号: ${compact ?? '未选择'}`"
     >
@@ -147,10 +174,22 @@ const apiMethods = [
       </div>
     </DemoBlock>
 
+    <DemoBlock
+      title="日期区间 NyDateRangePicker"
+      desc="一个框里选起止日期: 先点开始日期, 再点结束日期 (比开始早会自动对调), 悬停时预览区间; 底部可以放快捷选项。"
+      :code="codeDateRange"
+      :value="`${rangeStart ?? '不限'} 至 ${rangeEnd ?? '不限'}`"
+    >
+      <div style="max-width: 320px">
+        <NyDateRangePicker v-model:start="rangeStart" v-model:end="rangeEnd" :presets="presets" />
+      </div>
+    </DemoBlock>
+
     <template #api>
       <ApiTable title="NyDatePicker Props" :rows="apiProps" />
       <ApiTable title="NyDatePicker 事件" :rows="apiEvents" kind="events" />
       <ApiTable title="NyDatePicker 方法" :rows="apiMethods" kind="methods" />
+      <ApiTable title="NyDateRangePicker Props" :rows="apiRangeProps" />
     </template>
   </DocPage>
 </template>

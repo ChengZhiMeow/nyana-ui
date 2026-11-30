@@ -20,6 +20,13 @@ async function search(keyword: string) {
 }
 
 const suggestValue = ref<string[]>([])
+const categoryValue = ref<string[]>(['magic'])
+const categories = [
+  { value: 'technology', label: '科技', count: 12, desc: '已用 12 次' },
+  { value: 'magic', label: '魔法', count: 30, desc: '已用 30 次' },
+  { value: 'adventure', label: '冒险', desc: '分类' },
+  { value: 'storage', label: '存储', count: 3, desc: '已用 3 次' },
+]
 
 const sized = ref<string[]>(['标签'])
 const disabledValue = ref<string[]>(['不可编辑'])
@@ -39,6 +46,14 @@ const codeSuggest = `// 候选可以直接给数组, 也可以给一个按关键
 
 <NyTagInput v-model="tags" :suggest="search" :debounce="200" placeholder="边输边搜" />`
 
+const codeOptions = `// 存英文分类名, 显示中文; 用得多的排前面, desc 显示在右边
+const categories = [
+  { value: 'technology', label: '科技', count: 12, desc: '已用 12 次' },
+  { value: 'magic', label: '魔法', count: 30, desc: '已用 30 次' },
+  { value: 'adventure', label: '冒险', desc: '分类' },
+]
+<NyTagInput v-model="tags" :suggest="categories" suggest-title="平台标签" />`
+
 const codeState = `<NyTagInput v-model="tags" size="sm" />
 <NyTagInput v-model="tags" size="md" />
 <NyTagInput v-model="tags" size="lg" />
@@ -51,7 +66,8 @@ const apiProps = [
   { name: 'max', desc: '最多几个标签, 到上限后不再接收新值', type: 'number', default: '8' },
   { name: 'maxlength', desc: '单个标签的最大字数', type: 'number', default: '20' },
   { name: 'placeholder', desc: '没有标签时输入框里的占位文案', type: 'string', default: "''" },
-  { name: 'suggest', desc: '候选联想, 传数组按关键词过滤, 传函数则自己取数', type: 'string[] | ((keyword: string) => string[] | Promise<string[]>)', default: '—' },
+  { name: 'suggest', desc: '候选联想, 传数组按关键词 (值或 label) 过滤并按 count 排序, 传函数则自己取数; 候选项可以是字符串或 { value, label, desc, count }: 存 value、显示 label, desc 显示在右边', type: '(string | NyTagOption)[] | ((keyword: string) => ... | Promise<...>)', default: '—' },
+  { name: 'suggestTitle', desc: '候选面板的标题', type: 'string', default: "'候选标签'" },
   { name: 'debounce', desc: '联想取数的防抖毫秒数', type: 'number', default: '180' },
   { name: 'size', desc: '尺寸档', type: 'NySize', default: "'md'" },
   { name: 'invalid', desc: '校验失败态, 只改描边颜色', type: 'boolean', default: 'false' },
@@ -83,6 +99,15 @@ const apiMethods = [
         @add="lastEvent = `add ${$event}`"
         @remove="lastEvent = `remove ${$event}`"
       />
+    </DemoBlock>
+
+    <DemoBlock
+      title="值与显示名"
+      desc="候选项写成 { value, label }: 存英文值、显示中文名, 输入中文名回车也会存成对应的值; count 越大越靠前。"
+      :code="codeOptions"
+      :value="`v-model: ${JSON.stringify(categoryValue)}`"
+    >
+      <NyTagInput v-model="categoryValue" :suggest="categories" suggest-title="平台标签" placeholder="添加分类" />
     </DemoBlock>
 
     <DemoBlock

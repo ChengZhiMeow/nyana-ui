@@ -81,3 +81,9 @@
   font-size: 15px;
   font-weight: 500;
 }
+
+.ny-copy-field--wrap code {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

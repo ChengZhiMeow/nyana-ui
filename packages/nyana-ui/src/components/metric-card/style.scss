@@ -28,6 +28,7 @@
 .ny-metric__extra {
   margin-left: auto;
   display: inline-flex;
+  min-width: 0;
 }
 
 .ny-metric__value {
@@ -38,6 +39,10 @@
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  // 窄卡片里数值太长时省略, 不撑出卡片
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   small {
     margin-left: 4px;
@@ -46,6 +51,27 @@
     letter-spacing: 0;
     color: var(--ny-text-muted);
   }
+}
+
+// 窄卡片里和标签一起缩短, 不把标签挤没
+.ny-metric__delta {
+  overflow: hidden;
+  font-size: var(--ny-font-size-xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ny-metric__delta--up {
+  color: var(--ny-success-ink);
+}
+
+.ny-metric__delta--down {
+  color: var(--ny-danger-ink);
+}
+
+.ny-metric__delta--flat {
+  color: var(--ny-text-muted);
 }
 
 .ny-metric__track {

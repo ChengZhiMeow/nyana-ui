@@ -129,6 +129,7 @@ export const docGroups: DocGroup[] = [
       { key: 'copy', title: 'Copy 复制与凭据', label: '复制与凭据', desc: 'CopyButton、CopyField 与 KeyValue 凭据列表', file: 'CopyDoc.vue', icon: 'copy' },
       { key: 'choice', title: 'ChoiceCard 选择卡', label: '选择卡', desc: '带说明的单选 / 多选卡片, 用于套餐与支付方式', file: 'ChoiceDoc.vue', icon: 'check-circle' },
       { key: 'terminal', title: 'Terminal 终端', label: '终端', desc: '真终端 / 伪终端切换、按级别着色与命令历史', file: 'TerminalDoc.vue', icon: 'terminal' },
+      { key: 'line-chart', title: 'LineChart 折线图', label: '折线图', desc: '纯 SVG 监控折线图与 ChartBrush 时间段框选', file: 'LineChartDoc.vue', icon: 'activity' },
       { key: 'command', title: 'CommandBlock 命令块', label: '命令块', desc: '一键复制的命令行与后台任务步骤 TaskSteps', file: 'CommandDoc.vue', icon: 'code' },
     ],
   },
@@ -177,6 +178,8 @@ export const subComponents: Record<string, SubComponentInfo> = {
   NyCopyField: { group: '平台组件', title: 'CopyField 复制框', label: '复制框', desc: '大号等宽的一串文字加复制按钮', page: 'copy', icon: 'globe' },
   NyKeyValue: { group: '平台组件', title: 'KeyValue 凭据列表', label: '凭据列表', desc: '细线框的键值行, 可复制、可打码', page: 'copy', icon: 'key' },
   NyChoiceGroup: { group: '平台组件', title: 'ChoiceGroup 选择卡组', label: '选择卡组', desc: '管理一组选择卡的选中值与列数', page: 'choice', icon: 'grid' },
+  NyChartBrush: { group: '平台组件', title: 'ChartBrush 时间段框选', label: '时间段框选', desc: '缩略曲线上框选折线图显示的时间段', page: 'line-chart', icon: 'sliders' },
+  NyDateRangePicker: { group: '数据录入', title: 'DateRangePicker 日期区间', label: '日期区间', desc: '一个框里选起止日期, 可带快捷选项', page: 'date-picker', icon: 'calendar' },
   NyTaskSteps: { group: '平台组件', title: 'TaskSteps 任务步骤', label: '任务步骤', desc: '后台任务的分步清单', page: 'command', icon: 'list' },
 }
 

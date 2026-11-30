@@ -64,6 +64,7 @@ const apiProps = [
   { name: 'disabled', desc: '禁用', type: 'boolean', default: 'false' },
   { name: 'readonly', desc: '只读', type: 'boolean', default: 'false' },
   { name: 'clearable', desc: '有值时显示清空按钮', type: 'boolean', default: 'false' },
+  { name: 'lazy', desc: '输入时不更新 v-model, 回车、失焦或清空时才提交; 列表搜索框用它, 不必每敲一个字就查一次', type: 'boolean', default: 'false' },
   { name: 'passwordToggle', desc: 'type 为 password 时提供明文切换', type: 'boolean', default: 'false' },
   { name: 'showCount', desc: '右下角字数统计', type: 'boolean', default: 'false' },
   { name: 'label', desc: '字段标签', type: 'string', default: "''" },

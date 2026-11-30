@@ -16,6 +16,8 @@ const props = withDefaults(
     showTooltip?: boolean
     marks?: Record<number, string>
     showInput?: boolean
+    // 数字输入框放在滑块前面 (start) 还是后面 (end)
+    inputPosition?: 'start' | 'end'
     label?: string
     hint?: string
   }>(),
@@ -29,6 +31,7 @@ const props = withDefaults(
     showTooltip: true,
     marks: () => ({}),
     showInput: false,
+    inputPosition: 'end',
     label: '',
     hint: '',
   },
@@ -47,6 +50,14 @@ const hovered = ref<number | null>(null)
 const messageId = `${useId()}-msg`
 
 const stepValue = computed(() => (props.step > 0 ? props.step : 1))
+
+// 输入框宽度按最长的数 (最小、最大值和步长的小数位) 算, 大数值不被截断
+const inputWidth = computed(() => {
+  const decimals = String(stepValue.value).split('.')[1]?.length || 0
+  const digits = Math.max(String(Math.trunc(props.min)).length, String(Math.trunc(props.max)).length) + (decimals ? decimals + 1 : 0)
+
+  return `calc(${Math.max(digits, 3)}ch + 18px)`
+})
 const span = computed(() => (props.max > props.min ? props.max - props.min : 1))
 
 function clamp(value: number) {
@@ -286,7 +297,7 @@ onBeforeUnmount(() => {
   >
     <div
       class="ny-slider"
-      :class="{ 'is-vertical': vertical, 'is-disabled': disabled }"
+      :class="{ 'is-vertical': vertical, 'is-disabled': disabled, 'is-input-start': showInput && inputPosition === 'start' }"
     >
       <div class="ny-slider__body">
         <div ref="trackRef" class="ny-slider__track" @pointerdown="onTrackPointerDown">
@@ -335,6 +346,7 @@ onBeforeUnmount(() => {
           v-for="(value, index) in handleValues"
           :key="index"
           class="ny-slider__input"
+          :style="{ width: inputWidth }"
           type="number"
           :min="min"
           :max="max"

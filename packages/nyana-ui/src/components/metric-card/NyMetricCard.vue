@@ -13,6 +13,8 @@ const props = withDefaults(
     percent?: number | null
     status?: 'auto' | 'primary' | 'success' | 'warning' | 'danger'
     foot?: string
+    // 和上一期比较, 例如 { text: '较昨日 ↑ 12.5%', trend: 'up' }: up 绿色, down 红色, flat 灰色
+    delta?: { text: string; trend: 'up' | 'down' | 'flat' }
     warn?: number
     danger?: number
   }>(),
@@ -22,6 +24,7 @@ const props = withDefaults(
     percent: null,
     status: 'auto',
     foot: undefined,
+    delta: undefined,
     warn: 80,
     danger: 95,
   },
@@ -40,9 +43,11 @@ const tone = computed(() => {
     <span class="ny-metric__label">
       <NyIcon v-if="icon" :name="icon" :size="17" />
       <span class="ny-metric__text">{{ label }}</span>
-      <span v-if="$slots.extra" class="ny-metric__extra"><slot name="extra" /></span>
+      <span v-if="$slots.extra || delta" class="ny-metric__extra">
+        <slot name="extra"><span class="ny-metric__delta" :class="`ny-metric__delta--${delta!.trend}`">{{ delta!.text }}</span></slot>
+      </span>
     </span>
-    <span class="ny-metric__value">{{ value }}<small v-if="unit">{{ unit }}</small></span>
+    <span class="ny-metric__value"><slot name="value">{{ value }}<small v-if="unit">{{ unit }}</small></slot></span>
     <slot>
       <span v-if="clamped != null" class="ny-metric__track">
         <span class="ny-metric__bar" :class="`ny-metric__bar--${tone}`" :style="{ width: clamped + '%' }" />
